@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<html lang="es-419">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="handbook">
+  <title>Kit Interactivo de Alfabetización Mediática e Inmunidad ante la Desinformación</title>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Handbook) */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Fonts */
+      --font-headline: 'Public Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-body: 'Public Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-label: 'Public Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --inset-error-rule: 5px solid var(--error);
+      --inset-positive-rule: 5px solid var(--positive);
+      --inset-warning-rule: 5px solid var(--warning);
+      --button-ground: 0 2px 0 #091526;
+      --button-ground-secondary: 0 2px 0 #858686;
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* Shared semantic tokens */
+      --positive: #00703c;
+      --positive-container: #e6f2ec;
+      --on-positive-container: #004d29;
+      --warning: #b35900;
+      --warning-lamp: #f47738;
+      --warning-container: #fff4e5;
+      --on-warning-container: #663300;
+      --error-container: #fbeae7;
+      --on-error-container: #8a1f0e;
+      --lamp-off: #dbdad9;
+      --focus: var(--focus-yellow);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.1;
+      max-width: 30ch;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.15;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    p {
+      margin: 0;
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+    .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      max-width: 65ch;
+      margin-top: var(--space-sm);
+    }
+    .hint {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Treatment 1: Heavy top index rule & square step badges */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .status-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+    }
+    .status-tag--positive {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .status-tag--warning {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+    .status-tag--error {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .step-heading {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 0.875rem;
+      border-radius: var(--rounded);
+    }
+
+    /* Treatment 2: Inset blue rule */
+    .inset {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .inset--positive {
+      border-left: var(--inset-positive-rule);
+      background: var(--positive-container);
+    }
+    .inset--warning {
+      border-left: var(--inset-warning-rule);
+      background: var(--warning-container);
+    }
+    .inset--error {
+      border-left: var(--inset-error-rule);
+      background: var(--error-container);
+    }
+
+    /* Treatment 3: Grounded action buttons */
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: flex-end;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-size: var(--body-size);
+      font-weight: 600;
+      line-height: 1.2;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--button-ground);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .button:hover {
+      background: var(--tertiary);
+    }
+    .button--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+      border: 1px solid var(--outline-variant);
+    }
+    .button--secondary:hover {
+      background: var(--surface-container);
+    }
+    .button--secondary[aria-pressed="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--tertiary);
+    }
+    .button--danger-armed {
+      background: var(--error);
+      color: var(--on-error);
+      box-shadow: 0 2px 0 var(--on-error-container);
+    }
+    .button:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+    .button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Treatment 4: Yellow focus */
+    .button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Key figures strip */
+    .figures-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .key-figure {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+    }
+    .key-figure__label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .key-figure__value {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.1;
+      margin: var(--space-xs) 0;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .key-figure__desc {
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+
+    /* Section divider */
+    .section-block {
+      border-top: 2px solid var(--on-surface);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Diagnostic Tool 2-column layout */
+    .tool-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .controls-panel {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .results-panel {
+      display: grid;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule);
+      padding: var(--space-lg);
+    }
+
+    /* Form inputs & always-visible labels */
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-weight: 700;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+    }
+    .text-input,
+    .select-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      background: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+    }
+    .select-input {
+      padding-right: var(--space-xl);
+    }
+
+    /* Axis sliders */
+    .axis-card {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .axis-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-sm);
+    }
+    .axis-controls-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 82px;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .range-input {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .num-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      font-weight: 700;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      background: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+    }
+    .axis-scale-hints {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Checkboxes with 44px touch target */
+    .check-list {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .check-item:hover {
+      background: var(--surface-container-low);
+    }
+    .check-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin: 2px 0 0 0;
+      flex-shrink: 0;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .check-item__text {
+      display: grid;
+      gap: 2px;
+    }
+    .check-item__delta {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    /* Traffic Light Display */
+    .semaphore-box {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+      background: var(--background);
+      border: 2px solid var(--outline);
+      padding: var(--space-md);
+    }
+    .semaphore-svg {
+      width: 68px;
+      height: 164px;
+      display: block;
+    }
+    .verdict-metrics {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .verdict-score {
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+      font-weight: 800;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Inline SVG chart container */
+    .chart-box {
+      background: var(--background);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+      min-height: 185px;
+    }
+    .chart-title {
+      font-size: var(--body-size);
+      font-weight: 800;
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Guide steps grid */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .guide-step {
+      border-top: 2px solid var(--outline-variant);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+
+    /* Checklist & Log layout */
+    .community-split {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Ruled Tables (Handbook style: no vertical lines, no zebra) */
+    .table-scroll {
+      overflow-x: auto;
+    }
+    table.ruled-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    table.ruled-table th {
+      text-align: left;
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-sm) var(--space-sm) 0;
+      border-bottom: 2px solid var(--on-surface);
+      color: var(--on-surface);
+    }
+    table.ruled-table td {
+      padding: var(--space-sm) var(--space-sm) var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    table.ruled-table th.num,
+    table.ruled-table td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      padding-right: 0;
+    }
+
+    /* Canvas Telematic Simulator */
+    .canvas-panel {
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .network-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .canvas-wrap {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      min-height: 240px;
+    }
+    canvas#latency-canvas {
+      display: block;
+      width: 100%;
+      height: 220px;
+    }
+
+    .inline-feedback {
+      min-height: 1.5em;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--positive);
+    }
+    .empty-state {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Sources footer */
+    .sources-footer {
+      border-top: 2px solid var(--on-surface);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .sources-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Container queries for internal panels */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 390px) {
+      .semaphore-box {
+        grid-template-columns: 1fr;
+      }
+      .semaphore-svg {
+        width: 140px;
+        height: 52px;
+      }
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 860px) {
+      .tool-workspace,
+      .community-split {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .network-controls {
+        grid-template-columns: 1fr;
+      }
+      .axis-controls-row {
+        grid-template-columns: minmax(0, 1fr) 72px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Top Index Rule -->
+    <header class="index-header">
+      <span>KIT CIUDADANO · ALFABETIZACIÓN MEDIÁTICA Y DATOS ABIERTOS</span>
+      <span id="header-telemetry-tag" class="status-tag status-tag--positive tabular">CARGANDO AUDITORÍA…</span>
+    </header>
+
+    <!-- Title & Open Data Context -->
+    <section aria-labelledby="main-title">
+      <h1 id="main-title">Kit Interactivo de Alfabetización Mediática e Inmunidad ante la Desinformación</h1>
+      <p class="lede">
+        Diagnosticador ciudadano de contenidos virales, semáforo de credibilidad y protocolo de verificación comunitaria diseñados bajo principios de bajo ancho de banda (Low-Bandwidth Design) para operar en redes lentas, sin rastreadores y con almacenamiento local.
+      </p>
+
+      <div class="figures-grid" aria-label="Indicadores de contexto en datos abiertos">
+        <div class="key-figure">
+          <div class="key-figure__label">Sin medio de confianza</div>
+          <div class="key-figure__value">76 %</div>
+          <div class="key-figure__desc">De los encuestados no pudo nombrar un medio confiable (Equilibrium CenDe, 2022).</div>
+        </div>
+        <div class="key-figure">
+          <div class="key-figure__label">Percepción de desinformación</div>
+          <div class="key-figure__value">&gt; 79 %</div>
+          <div class="key-figure__desc">Reporta sentirse poco informado o desinformado en el entorno digital (Medianálisis, 2023).</div>
+        </div>
+        <div class="key-figure">
+          <div class="key-figure__label">Presupuesto perceptual</div>
+          <div class="key-figure__value">&lt; 250 ms</div>
+          <div class="key-figure__desc">Umbral recomendado de respuesta visual para mantener atención y accesibilidad (Grigorik / HPBN).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module 1: Viral Content Reliability Simulator & Credibility Traffic Light -->
+    <section class="section-block" aria-labelledby="sec-diagnosticador">
+      <div class="section-header">
+        <div class="step-heading">
+          <span class="step-badge">1</span>
+          <h2 id="sec-diagnosticador">Diagnosticador de Fiabilidad Viral y Semáforo de Credibilidad</h2>
+        </div>
+        <p class="hint">
+          Selecciona un escenario basado en casos reales documentados o evalúa un contenido propio ajustando los cuatro ejes de riesgo y las señales de alerta.
+        </p>
+      </div>
+
+      <!-- Presets -->
+      <div class="field-group">
+        <span class="field-label">Escenarios de referencia (datos abiertos e investigaciones periodísticas)</span>
+        <div class="button-row" role="group" aria-label="Escenarios de ejemplo">
+          <button type="button" class="button button--secondary" id="preset-ai" onclick="loadPreset('ai_avatar')" aria-pressed="false">Caso A: Noticiero con avatar IA</button>
+          <button type="button" class="button button--secondary" id="preset-chain" onclick="loadPreset('whatsapp_chain')" aria-pressed="false">Caso B: Cadena urgente sin fuente</button>
+          <button type="button" class="button button--secondary" id="preset-verified" onclick="loadPreset('verified_coalition')" aria-pressed="false">Caso C: Investigación verificada</button>
+          <button type="button" class="button button--secondary" id="preset-custom" onclick="loadPreset('custom_reset')" aria-pressed="false">Reiniciar evaluación</button>
+        </div>
+      </div>
+
+      <div class="tool-workspace">
+        <!-- Left column: Inputs -->
+        <div class="controls-panel">
+          <div class="field-group">
+            <label for="case-title" class="field-label">Titular, descripción o mensaje viral a evaluar (opcional)</label>
+            <input type="text" id="case-title" class="text-input" maxlength="160" placeholder="Ej.: Video sobre cierre de servicio sin fecha ni fuente oficial" oninput="handleTitleInput(this.value)">
+            <span class="hint">Se procesa solo en tu dispositivo; nunca se envía a servidores externos.</span>
+          </div>
+
+          <!-- Axis 1 -->
+          <div class="axis-card">
+            <div class="axis-header">
+              <label for="slider-sources" class="field-label">Eje 1 · Opacidad de fuentes y trazabilidad (0–25 pts)</label>
+            </div>
+            <div class="axis-controls-row">
+              <input type="range" id="slider-sources" class="range-input" min="0" max="25" step="1" value="12" oninput="syncAxisFromSlider('sources', this.value)">
+              <input type="number" id="num-sources" class="num-input" min="0" max="25" step="1" value="12" aria-label="Puntos de riesgo en fuentes" oninput="syncAxisFromNumber('sources', this.value)">
+            </div>
+            <div class="axis-scale-hints">
+              <span>0: Autoría clara y documentos primarios</span>
+              <span>25: Anónimo o dominio clonado</span>
+            </div>
+          </div>
+
+          <!-- Axis 2 -->
+          <div class="axis-card">
+            <div class="axis-header">
+              <label for="slider-intent" class="field-label">Eje 2 · Intencionalidad y economía de la atención (0–25 pts)</label>
+            </div>
+            <div class="axis-controls-row">
+              <input type="range" id="slider-intent" class="range-input" min="0" max="25" step="1" value="14" oninput="syncAxisFromSlider('intent', this.value)">
+              <input type="number" id="num-intent" class="num-input" min="0" max="25" step="1" value="14" aria-label="Puntos de riesgo en intencionalidad" oninput="syncAxisFromNumber('intent', this.value)">
+            </div>
+            <div class="axis-scale-hints">
+              <span>0: Propósito informativo transparente</span>
+              <span>25: Busca clics, pauta opaca o lucro</span>
+            </div>
+          </div>
+
+          <!-- Axis 3 -->
+          <div class="axis-card">
+            <div class="axis-header">
+              <label for="slider-bias" class="field-label">Eje 3 · Sesgos, carga emocional y descontextualización (0–25 pts)</label>
+            </div>
+            <div class="axis-controls-row">
+              <input type="range" id="slider-bias" class="range-input" min="0" max="25" step="1" value="12" oninput="syncAxisFromSlider('bias', this.value)">
+              <input type="number" id="num-bias" class="num-input" min="0" max="25" step="1" value="12" aria-label="Puntos de riesgo en sesgos" oninput="syncAxisFromNumber('bias', this.value)">
+            </div>
+            <div class="axis-scale-hints">
+              <span>0: Datos contrastados y contexto temporal</span>
+              <span>25: Miedo, ira o archivo fuera de fecha</span>
+            </div>
+          </div>
+
+          <!-- Axis 4 -->
+          <div class="axis-card">
+            <div class="axis-header">
+              <label for="slider-ai" class="field-label">Eje 4 · Señales de generación o alteración con IA (0–25 pts)</label>
+            </div>
+            <div class="axis-controls-row">
+              <input type="range" id="slider-ai" class="range-input" min="0" max="25" step="1" value="10" oninput="syncAxisFromSlider('ai', this.value)">
+              <input type="number" id="num-ai" class="num-input" min="0" max="25" step="1" value="10" aria-label="Puntos de riesgo en señales de IA" oninput="syncAxisFromNumber('ai', this.value)">
+            </div>
+            <div class="axis-scale-hints">
+              <span>0: Registro natural verificable</span>
+              <span>25: Avatar sintético, voz plana o deepfake</span>
+            </div>
+          </div>
+
+          <!-- Quick Forensic Signals -->
+          <div class="field-group">
+            <span class="field-label">Indicadores adicionales observados en la pieza</span>
+            <div class="check-list">
+              <label class="check-item" for="flag-urgency">
+                <input type="checkbox" id="flag-urgency" onchange="toggleDiagnosticFlag('urgency', this.checked)">
+                <span class="check-item__text">
+                  <span>Exige reenvío inmediato («comparte antes de que lo borren»)</span>
+                  <span class="check-item__delta">+10 pts de riesgo · Táctica de modificación conductual</span>
+                </span>
+              </label>
+              <label class="check-item" for="flag-paid">
+                <input type="checkbox" id="flag-paid" onchange="toggleDiagnosticFlag('paid', this.checked)">
+                <span class="check-item__text">
+                  <span>Promocionado con pauta pagada o cuentas coordinadas recién creadas</span>
+                  <span class="check-item__delta">+10 pts de riesgo · Amplificación algorítmica asimétrica</span>
+                </span>
+              </label>
+              <label class="check-item" for="flag-nodate">
+                <input type="checkbox" id="flag-nodate" onchange="toggleDiagnosticFlag('nodate', this.checked)">
+                <span class="check-item__text">
+                  <span>Carece de fecha exacta, ubicación geográfica o autor identificable</span>
+                  <span class="check-item__delta">+8 pts de riesgo · Señal distorsionada sin trazabilidad</span>
+                </span>
+              </label>
+              <label class="check-item" for="flag-corroborated">
+                <input type="checkbox" id="flag-corroborated" onchange="toggleDiagnosticFlag('corroborated', this.checked)">
+                <span class="check-item__text">
+                  <span>Confirmado de forma independiente por al menos 2 medios o verificadores</span>
+                  <span class="check-item__delta">−20 pts de riesgo · Contraste en red abierta</span>
+                </span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right column: Live Verdict & Traffic Light -->
+        <aside class="results-panel card-wrapper" aria-live="polite" aria-label="Resultado del Semáforo de Credibilidad">
+          <div class="field-group">
+            <span class="status-tag" id="verdict-badge">EVALUACIÓN EN VIVO</span>
+            <h3 id="verdict-headline">Contenido dudoso: requiere contraste</h3>
+          </div>
+
+          <div class="semaphore-box">
+            <svg id="semaphore-svg" class="semaphore-svg" viewBox="0 0 68 164" role="img" aria-label="Semáforo de credibilidad">
+              <rect x="4" y="4" width="60" height="156" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"></rect>
+              <rect id="lamp-red" x="15" y="16" width="38" height="38" fill="var(--lamp-off)" stroke="var(--background)" stroke-width="2"></rect>
+              <rect id="lamp-yellow" x="15" y="63" width="38" height="38" fill="var(--warning-lamp)" stroke="var(--background)" stroke-width="2"></rect>
+              <rect id="lamp-green" x="15" y="110" width="38" height="38" fill="var(--lamp-off)" stroke="var(--background)" stroke-width="2"></rect>
+            </svg>
+            <div class="verdict-metrics">
+              <div class="key-figure__label">Riesgo de desinformación</div>
+              <div class="verdict-score tabular" id="risk-score-display">48 / 100</div>
+              <div class="hint tabular" id="reliability-display">Fiabilidad estimada: 52 %</div>
+            </div>
+          </div>
+
+          <div id="verdict-callout" class="inset inset--warning">
+            <p id="verdict-advice">
+              <strong>Acción recomendada:</strong> No reenviar todavía. Verifica la fecha original y contrasta el dato con al menos dos fuentes independientes antes de compartirlo en grupos comunitarios.
+            </p>
+          </div>
+
+          <div id="preset-note-box" class="hint" hidden></div>
+
+          <!-- Inline SVG Breakdown Chart -->
+          <div class="chart-box">
+            <div class="chart-title">Desglose de riesgo por dimensión (máx. 25 pts c/u)</div>
+            <svg id="breakdown-svg" viewBox="0 0 380 155" width="100%" height="155" role="img" aria-label="Gráfico de barras de riesgo por eje">
+              <!-- Axes and horizontal grid -->
+              <line x1="120" y1="10" x2="120" y2="132" stroke="var(--on-surface)" stroke-width="1.5"></line>
+              <line x1="180" y1="10" x2="180" y2="132" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="2,2"></line>
+              <line x1="240" y1="10" x2="240" y2="132" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="2,2"></line>
+              <line x1="300" y1="10" x2="300" y2="132" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="2,2"></line>
+              <line x1="340" y1="10" x2="340" y2="132" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="2,2"></line>
+
+              <!-- Row 1: Fuentes -->
+              <text x="0" y="29" font-size="12" font-weight="700" fill="var(--on-surface)">1. Fuentes</text>
+              <rect id="bar-sources" x="120" y="15" width="105" height="20" fill="var(--data-1)"></rect>
+              <text id="val-sources" x="232" y="29" font-size="12" font-weight="800" fill="var(--on-surface)">12</text>
+
+              <!-- Row 2: Intención -->
+              <text x="0" y="59" font-size="12" font-weight="700" fill="var(--on-surface)">2. Intención</text>
+              <rect id="bar-intent" x="120" y="45" width="123" height="20" fill="var(--data-2)"></rect>
+              <text id="val-intent" x="250" y="59" font-size="12" font-weight="800" fill="var(--on-surface)">14</text>
+
+              <!-- Row 3: Sesgos -->
+              <text x="0" y="89" font-size="12" font-weight="700" fill="var(--on-surface)">3. Sesgos</text>
+              <rect id="bar-bias" x="120" y="75" width="105" height="20" fill="var(--data-3)"></rect>
+              <text id="val-bias" x="232" y="89" font-size="12" font-weight="800" fill="var(--on-surface)">12</text>
+
+              <!-- Row 4: Señales IA -->
+              <text x="0" y="119" font-size="12" font-weight="700" fill="var(--on-surface)">4. Señales IA</text>
+              <rect id="bar-ai" x="120" y="105" width="88" height="20" fill="var(--data-4)"></rect>
+              <text id="val-ai" x="215" y="119" font-size="12" font-weight="800" fill="var(--on-surface)">10</text>
+
+              <!-- Scale ticks -->
+              <text x="120" y="148" font-size="11" fill="var(--on-surface-variant)">0</text>
+              <text x="225" y="148" font-size="11" fill="var(--on-surface-variant)">12.5</text>
+              <text x="332" y="148" font-size="11" fill="var(--on-surface-variant)">25</text>
+            </svg>
+          </div>
+
+          <div class="button-row">
+            <button type="button" class="button" id="btn-save-log" onclick="saveCurrentToLog()">Guardar diagnóstico en bitácora local</button>
+          </div>
+          <div id="save-feedback" class="inline-feedback" role="status"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Module 2: Community Fact-Checking Quick Guide & Offline Log -->
+    <section class="section-block" aria-labelledby="sec-factchecking">
+      <div class="section-header">
+        <div class="step-heading">
+          <span class="step-badge">2</span>
+          <h2 id="sec-factchecking">Guía Rápida de Fact-Checking Comunitario</h2>
+        </div>
+        <p class="hint">
+          La privacidad y la verificación son un deporte de equipo (EFF). En entornos con saturación informativa o baja conectividad, frenar un rumor protege a toda tu red local.
+        </p>
+      </div>
+
+      <div class="guide-grid">
+        <article class="guide-step">
+          <div class="step-heading">
+            <span class="step-badge">A</span>
+            <h3>Pausa ante la urgencia</h3>
+          </div>
+          <p>
+            Los algoritmos priorizan la indignación y el miedo para capturar atención y excedente conductual. Si el mensaje ordena «reenvía ya», detente 30 segundos antes de compartir.
+          </p>
+        </article>
+        <article class="guide-step">
+          <div class="step-heading">
+            <span class="step-badge">B</span>
+            <h3>Lectura lateral de fuente</h3>
+          </div>
+          <p>
+            Pregúntate quién produce el dato y quién financia la difusión. Contrasta el titular en buscadores o iniciativas verificadoras independientes (como EsPaja, Cazadores de Fake News, Cocuyo Chequea o coaliciones C-Informa).
+          </p>
+        </article>
+        <article class="guide-step">
+          <div class="step-heading">
+            <span class="step-badge">C</span>
+            <h3>Detección básica de IA</h3>
+          </div>
+          <p>
+            En avatares sintéticos o deepfakes políticos (como los reportados en YouTube con Synthesia o videos manipulados en X), revisa parpadeo rígido, bordes de dientes/orejas, entonación monótona y ausencia de archivo previo.
+          </p>
+        </article>
+        <article class="guide-step">
+          <div class="step-heading">
+            <span class="step-badge">D</span>
+            <h3>Aclaratoria en bajo consumo</h3>
+          </div>
+          <p>
+            Cuando los portales están bloqueados o la señal es lenta, no reenvíes el video ni el enlace engañoso para desmentirlo: envía un texto breve y verificable por mensajería o boletín comunitario.
+          </p>
+        </article>
+      </div>
+
+      <div class="community-split">
+        <!-- Interactive Community Checklist -->
+        <div>
+          <div class="axis-header">
+            <h3>Lista de chequeo antes de reenviar</h3>
+            <span id="checklist-progress" class="status-tag tabular">0 de 6 completados</span>
+          </div>
+          <div class="check-list" id="community-checklist">
+            <label class="check-item" for="chk-1">
+              <input type="checkbox" id="chk-1" onchange="toggleChecklistItem('chk1', this.checked)">
+              <span class="check-item__text"><span>1. Identifiqué el autor, medio u organismo original detrás del dato.</span></span>
+            </label>
+            <label class="check-item" for="chk-2">
+              <input type="checkbox" id="chk-2" onchange="toggleChecklistItem('chk2', this.checked)">
+              <span class="check-item__text"><span>2. Verifiqué la fecha y el lugar real del hecho (evitando material reciclado).</span></span>
+            </label>
+            <label class="check-item" for="chk-3">
+              <input type="checkbox" id="chk-3" onchange="toggleChecklistItem('chk3', this.checked)">
+              <span class="check-item__text"><span>3. Revisé si existen señales visuales o auditivas de generación con IA.</span></span>
+            </label>
+            <label class="check-item" for="chk-4">
+              <input type="checkbox" id="chk-4" onchange="toggleChecklistItem('chk4', this.checked)">
+              <span class="check-item__text"><span>4. Contrasté la afirmación en al menos dos fuentes independientes.</span></span>
+            </label>
+            <label class="check-item" for="chk-5">
+              <input type="checkbox" id="chk-5" onchange="toggleChecklistItem('chk5', this.checked)">
+              <span class="check-item__text"><span>5. Confirmé que no contiene enlaces sospechosos de suplantación (phishing).</span></span>
+            </label>
+            <label class="check-item" for="chk-6">
+              <input type="checkbox" id="chk-6" onchange="toggleChecklistItem('chk6', this.checked)">
+              <span class="check-item__text"><span>6. Si es falso, preparé una aclaratoria en texto plano sin amplificar el enlace original.</span></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Local Verification Log (Persisted via notebookAppApi) -->
+        <div>
+          <div class="axis-header">
+            <h3>Bitácora local de verificaciones (uso offline)</h3>
+            <span id="log-count-tag" class="status-tag tabular">0 registros</span>
+          </div>
+          <p class="hint">
+            Tus diagnósticos guardados permanecen disponibles en tu espacio de trabajo sin cookies ni servidores externos.
+          </p>
+
+          <div id="log-empty-state" class="empty-state" style="margin-top: var(--space-sm);">
+            <strong>Bitácora vacía</strong>
+            <p>Todavía no has guardado evaluaciones. Selecciona un caso en el Diagnosticador o evalúa un mensaje propio y pulsa «Guardar diagnóstico en bitácora local».</p>
+          </div>
+
+          <div id="log-table-wrap" class="table-scroll" hidden style="margin-top: var(--space-sm);">
+            <table class="ruled-table">
+              <thead>
+                <tr>
+                  <th scope="col">Contenido</th>
+                  <th scope="col" class="num">Riesgo</th>
+                  <th scope="col">Semáforo</th>
+                  <th scope="col" class="num">Acción</th>
+                </tr>
+              </thead>
+              <tbody id="log-table-body"></tbody>
+            </table>
+          </div>
+
+          <div class="button-row" style="margin-top: var(--space-md);">
+            <button type="button" class="button button--secondary" id="btn-export-csv" onclick="exportLogCsv()">Exportar bitácora (CSV)</button>
+            <button type="button" class="button button--secondary" id="btn-export-txt" onclick="exportSummaryTxt()">Descargar ficha en texto plano (TXT)</button>
+            <button type="button" class="button button--secondary" id="btn-clear-log" data-armed="false" onclick="clearLogWithConfirm(this)">Limpiar bitácora</button>
+          </div>
+          <div id="log-feedback" class="inline-feedback" role="status"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module 3: Live Telematic Performance & Low-Bandwidth Design -->
+    <section class="section-block" aria-labelledby="sec-telematica">
+      <div class="section-header">
+        <div class="step-heading">
+          <span class="step-badge">3</span>
+          <h2 id="sec-telematica">Auditoría de Rendimiento Telemático (Low-Bandwidth Design)</h2>
+        </div>
+        <p class="hint">
+          En regiones con altos costos de datos móviles, fallas eléctricas y brechas de conectividad, el peso ultraliviano es un derecho de acceso a la información. Métricas medidas en tiempo real sobre este documento.
+        </p>
+      </div>
+
+      <div class="figures-grid">
+        <div class="key-figure">
+          <div class="key-figure__label">Peso total del kit</div>
+          <div class="key-figure__value" id="metric-weight-kb">-- KB</div>
+          <div class="key-figure__desc">Un solo archivo HTML con SVG y Canvas nativos; sin librerías JS pesadas ni imágenes raster.</div>
+        </div>
+        <div class="key-figure">
+          <div class="key-figure__label">Cookies y rastreadores</div>
+          <div class="key-figure__value" id="metric-trackers">0</div>
+          <div class="key-figure__desc">Cero cookies, cero scripts publicitarios y cero recolección de excedente conductual.</div>
+        </div>
+        <div class="key-figure">
+          <div class="key-figure__label">Render inicial medido</div>
+          <div class="key-figure__value" id="metric-render-ms">-- ms</div>
+          <div class="key-figure__desc">Tiempo local de construcción e hidratación frente al umbral instantáneo de 100 ms.</div>
+        </div>
+        <div class="key-figure">
+          <div class="key-figure__label">Persistencia offline</div>
+          <div class="key-figure__value" id="metric-offline-state">Activa</div>
+          <div class="key-figure__desc">Almacenamiento local de estado y exportación CSV/TXT para consulta y difusión sin red.</div>
+        </div>
+      </div>
+
+      <!-- Canvas Bandwidth Simulator -->
+      <div class="canvas-panel">
+        <div class="network-controls">
+          <div class="field-group">
+            <label for="network-profile" class="field-label">Simulador de carga según perfil de conectividad (Canvas en vivo)</label>
+            <select id="network-profile" class="select-input" onchange="updateNetworkCanvas()">
+              <option value="2g">2G Rural / Señal degradada (50 kbps · 400 ms RTT)</option>
+              <option value="3g" selected>3G Móvil saturada (400 kbps · 150 ms RTT)</option>
+              <option value="broadband">Banda ancha promedio global HPBN (3.1 Mbps · 40 ms RTT)</option>
+            </select>
+          </div>
+          <button type="button" class="button button--secondary" onclick="recalcTelematicAudit()">Recalcular auditoría en vivo</button>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="latency-canvas" aria-label="Comparación de tiempo de carga entre este kit Low-Bandwidth y un portal multimedia promedio"></canvas>
+        </div>
+        <p id="canvas-summary-text" class="hint"></p>
+      </div>
+
+      <!-- Human Perception Thresholds Table (Grigorik Table 2-1) -->
+      <div>
+        <h3>Umbrales de latencia y percepción humana (High Performance Browser Networking)</h3>
+        <div class="table-scroll" style="margin-top: var(--space-sm);">
+          <table class="ruled-table">
+            <thead>
+              <tr>
+                <th scope="col">Retraso de red / render</th>
+                <th scope="col">Percepción de la persona usuaria</th>
+                <th scope="col">Impacto en la alfabetización ciudadana</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="tabular"><strong>0–100 ms</strong></td>
+                <td>Instantáneo</td>
+                <td>Interacción fluida sin fricción cognitiva; ideal para verificación en vivo.</td>
+              </tr>
+              <tr>
+                <td class="tabular"><strong>100–300 ms</strong></td>
+                <td>Pequeño retraso perceptible</td>
+                <td>Aceptable bajo regla de retroalimentación visual (&lt; 250 ms).</td>
+              </tr>
+              <tr>
+                <td class="tabular"><strong>300–1,000 ms</strong></td>
+                <td>«La máquina está trabajando»</td>
+                <td>Exige indicadores de carga; frecuente en conexiones móviles 3G congestionadas.</td>
+              </tr>
+              <tr>
+                <td class="tabular"><strong>1,000+ ms</strong></td>
+                <td>Cambio probable de contexto mental</td>
+                <td>El usuario pierde el hilo de contraste y regresa a mensajes virales simples.</td>
+              </tr>
+              <tr>
+                <td class="tabular"><strong>10,000+ ms</strong></td>
+                <td>Abandono de la tarea</td>
+                <td>Exclusión informativa en portales pesados (MB de scripts y anuncios).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sources Footer (Plain text only, no external links) -->
+    <footer class="sources-footer" aria-labelledby="sec-fuentes">
+      <h2 id="sec-fuentes">Fuentes abiertas y marco conceptual</h2>
+      <ul class="sources-list">
+        <li><strong>Rendimiento telemático y percepción:</strong> Ilya Grigorik, <em>High Performance Browser Networking</em> (F5 / O'Reilly) — Tabla 2-1 de percepción temporal, presupuesto &lt; 250 ms, reducción de bytes de cabecera y eliminación de cookies innecesarias.</li>
+        <li><strong>Autocomunicación de masas y mediación algorítmica:</strong> Manuel Castells, <em>Comunicación y Poder</em> (2009), y análisis académico sobre infraestructura telemática, brecha de acceso y alfabetización algorítmica crítica.</li>
+        <li><strong>Capitalismo de la vigilancia y economía conductual:</strong> Shoshana Zuboff, <em>La era del capitalismo de la vigilancia</em> — excedente conductual, poder instrumentario, el problema de los dos textos y definición de noticias falsas (Allcott y Gentzkow).</li>
+        <li><strong>Datos abiertos y casos regionales de verificación:</strong> Freedom House, <em>Freedom on the Net 2024: Venezuela</em> (con estudios de Equilibrium CenDe, Medianálisis, IPYS Venezuela, Cazadores de Fake News, EsPaja, Efecto Cocuyo, Armando.info y coalición C-Informa).</li>
+        <li><strong>Seguridad comunitaria y diseño informativo:</strong> Electronic Frontier Foundation (EFF), <em>Seguridad frente al doxxing</em> («la privacidad es un deporte de equipo»); Alberto Cairo, <em>El arte funcional</em> (visualización orientada a la comprensión).</li>
+      </ul>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    (function () {
+      'use strict';
+
+      var appState = {
+        caseTitle: ``,
+        axes: { sources: 12, intent: 14, bias: 12, ai: 10 },
+        flags: { urgency: false, paid: false, nodate: false, corroborated: false },
+        activePreset: ``,
+        checklist: { chk1: false, chk2: false, chk3: false, chk4: false, chk5: false, chk6: false },
+        auditLog: []
+      };
+
+      var PRESETS = {
+        ai_avatar: {
+          title: `Noticiero viral con presentador hiperrealista y pauta paga (caso tipo House of News)`,
+          axes: { sources: 22, intent: 23, bias: 19, ai: 24 },
+          flags: { urgency: false, paid: true, nodate: true, corroborated: false },
+          note: `Referencia documentada: En 2023, Cazadores de Fake News y El País detectaron canales en YouTube con avatares generados con IA (Synthesia) impulsados con publicidad paga (>110.000 vistas) para difundir narrativas falsas.`
+        },
+        whatsapp_chain: {
+          title: `Cadena urgente reenviada por WhatsApp sobre suspensión masiva sin fuente oficial`,
+          axes: { sources: 21, intent: 18, bias: 20, ai: 4 },
+          flags: { urgency: true, paid: false, nodate: true, corroborated: false },
+          note: `Patrón frecuente en zonas con cortes eléctricos o conectividad limitada: mensajes cortos sin fecha ni autor verificable que explotan la urgencia para lograr reenvíos rápidos.`
+        },
+        verified_coalition: {
+          title: `Reportaje de coalición verificadora con documentos primarios y contraste abierto`,
+          axes: { sources: 3, intent: 4, bias: 5, ai: 0 },
+          flags: { urgency: false, paid: false, nodate: false, corroborated: true },
+          note: `Referencia documentada: Metodología colaborativa de redes como C-Informa, EsPaja y Armando.info con trazabilidad de fuentes y verificación independiente.`
+        },
+        custom_reset: {
+          title: ``,
+          axes: { sources: 8, intent: 8, bias: 8, ai: 4 },
+          flags: { urgency: false, paid: false, nodate: false, corroborated: false },
+          note: ``
+        }
+      };
+
+      var lastComputedScore = 48;
+      var lastComputedLevel = `amarillo`;
+      var initialRenderStart = performance.now();
+
+      function getTokenColor(tokenName, fallback) {
+        var val = getComputedStyle(document.documentElement).getPropertyValue(tokenName);
+        return val && val.trim() ? val.trim() : fallback;
+      }
+
+      function clamp(val, min, max) {
+        var n = Number(val);
+        if (Number.isNaN(n)) return min;
+        return Math.max(min, Math.min(max, Math.round(n)));
+      }
+
+      function computeRiskScore() {
+        var sum = appState.axes.sources + appState.axes.intent + appState.axes.bias + appState.axes.ai;
+        if (appState.flags.urgency) sum += 10;
+        if (appState.flags.paid) sum += 10;
+        if (appState.flags.nodate) sum += 8;
+        if (appState.flags.corroborated) sum -= 20;
+        return clamp(sum, 0, 100);
+      }
+
+      function updateDiagnosticUI() {
+        var score = computeRiskScore();
+        lastComputedScore = score;
+        var reliability = 100 - score;
+
+        var scoreEl = document.getElementById('risk-score-display');
+        if (scoreEl) scoreEl.textContent = score + ` / 100`;
+        var relEl = document.getElementById('reliability-display');
+        if (relEl) relEl.textContent = `Fiabilidad estimada: ` + reliability + ` %`;
+
+        var badgeEl = document.getElementById('verdict-badge');
+        var headlineEl = document.getElementById('verdict-headline');
+        var adviceEl = document.getElementById('verdict-advice');
+        var calloutEl = document.getElementById('verdict-callout');
+        var lampRed = document.getElementById('lamp-red');
+        var lampYellow = document.getElementById('lamp-yellow');
+        var lampGreen = document.getElementById('lamp-green');
+
+        var cOff = getTokenColor('--lamp-off', '#dbdad9');
+        var cRed = getTokenColor('--error', '#d4351c');
+        var cYellow = getTokenColor('--warning-lamp', '#f47738');
+        var cGreen = getTokenColor('--positive', '#00703c');
+
+        if (score <= 30) {
+          lastComputedLevel = `verde`;
+          if (lampRed) lampRed.setAttribute('fill', cOff);
+          if (lampYellow) lampYellow.setAttribute('fill', cOff);
+          if (lampGreen) lampGreen.setAttribute('fill', cGreen);
+          if (badgeEl) {
+            badgeEl.className = `status-tag status-tag--positive`;
+            badgeEl.textContent = `SEMÁFORO VERDE · BAJO RIESGO`;
+          }
+          if (headlineEl) headlineEl.textContent = `Contenido trazable y contrastable`;
+          if (calloutEl) calloutEl.className = `inset inset--positive`;
+          if (adviceEl) {
+            adviceEl.innerHTML = `<strong>Acción recomendada:</strong> El contenido presenta fuentes verificables y baja manipulación. Puedes compartirlo citando siempre la fuente original y la fecha del reporte.`;
+          }
+        } else if (score <= 64) {
+          lastComputedLevel = `amarillo`;
+          if (lampRed) lampRed.setAttribute('fill', cOff);
+          if (lampYellow) lampYellow.setAttribute('fill', cYellow);
+          if (lampGreen) lampGreen.setAttribute('fill', cOff);
+          if (badgeEl) {
+            badgeEl.className = `status-tag status-tag--warning`;
+            badgeEl.textContent = `SEMÁFORO AMARILLO · DUDOSO`;
+          }
+          if (headlineEl) headlineEl.textContent = `Contenido dudoso: requiere contraste`;
+          if (calloutEl) calloutEl.className = `inset inset--warning`;
+          if (adviceEl) {
+            adviceEl.innerHTML = `<strong>Acción recomendada:</strong> No reenviar todavía. Aplica la guía rápida de fact-checking para verificar fecha, autoría y respaldo en al menos dos medios independientes.`;
+          }
+        } else {
+          lastComputedLevel = `rojo`;
+          if (lampRed) lampRed.setAttribute('fill', cRed);
+          if (lampYellow) lampYellow.setAttribute('fill', cOff);
+          if (lampGreen) lampGreen.setAttribute('fill', cOff);
+          if (badgeEl) {
+            badgeEl.className = `status-tag status-tag--error`;
+            badgeEl.textContent = `SEMÁFORO ROJO · ALTO RIESGO`;
+          }
+          if (headlineEl) headlineEl.textContent = `Alta probabilidad de desinformación o IA manipulada`;
+          if (calloutEl) calloutEl.className = `inset inset--error`;
+          if (adviceEl) {
+            adviceEl.innerHTML = `<strong>Acción recomendada:</strong> Corta la cadena. No reenvíes ni siquiera para desmentir con el archivo original; registra el caso en tu bitácora y difunde una aclaratoria breve en texto plano.`;
+          }
+        }
+
+        // Update SVG horizontal breakdown bars (max width 220px for 25 pts -> 8.8px per point)
+        var axesKeys = ['sources', 'intent', 'bias', 'ai'];
+        for (var i = 0; i < axesKeys.length; i++) {
+          var key = axesKeys[i];
+          var val = appState.axes[key];
+          var barWidth = Math.max(2, Math.round(val * 8.8));
+          var barEl = document.getElementById('bar-' + key);
+          var textEl = document.getElementById('val-' + key);
+          if (barEl) barEl.setAttribute('width', String(barWidth));
+          if (textEl) {
+            textEl.setAttribute('x', String(126 + barWidth));
+            textEl.textContent = String(val);
+          }
+        }
+      }
+
+      function syncInputsFromState() {
+        var titleEl = document.getElementById('case-title');
+        if (titleEl) titleEl.value = appState.caseTitle || ``;
+
+        var keys = ['sources', 'intent', 'bias', 'ai'];
+        for (var i = 0; i < keys.length; i++) {
+          var k = keys[i];
+          var s = document.getElementById('slider-' + k);
+          var n = document.getElementById('num-' + k);
+          if (s) s.value = String(appState.axes[k]);
+          if (n) n.value = String(appState.axes[k]);
+        }
+
+        var flagIds = {
+          urgency: 'flag-urgency',
+          paid: 'flag-paid',
+          nodate: 'flag-nodate',
+          corroborated: 'flag-corroborated'
+        };
+        for (var fKey in flagIds) {
+          var cb = document.getElementById(flagIds[fKey]);
+          if (cb) cb.checked = Boolean(appState.flags[fKey]);
+        }
+
+        var presetButtons = {
+          ai_avatar: 'preset-ai',
+          whatsapp_chain: 'preset-chain',
+          verified_coalition: 'preset-verified',
+          custom_reset: 'preset-custom'
+        };
+        for (var pKey in presetButtons) {
+          var btn = document.getElementById(presetButtons[pKey]);
+          if (btn) btn.setAttribute('aria-pressed', appState.activePreset === pKey ? 'true' : 'false');
+        }
+
+        var noteBox = document.getElementById('preset-note-box');
+        if (noteBox) {
+          var preset = PRESETS[appState.activePreset];
+          if (preset && preset.note) {
+            noteBox.hidden = false;
+            noteBox.textContent = preset.note;
+          } else {
+            noteBox.hidden = true;
+            noteBox.textContent = ``;
+          }
+        }
+
+        for (var cIdx = 1; cIdx <= 6; cIdx++) {
+          var chkEl = document.getElementById('chk-' + cIdx);
+          if (chkEl) chkEl.checked = Boolean(appState.checklist['chk' + cIdx]);
+        }
+        updateChecklistProgress();
+        renderAuditLog();
+        updateDiagnosticUI();
+      }
+
+      function updateChecklistProgress() {
+        var completed = 0;
+        for (var i = 1; i <= 6; i++) {
+          if (appState.checklist['chk' + i]) completed++;
+        }
+        var el = document.getElementById('checklist-progress');
+        if (el) {
+          el.textContent = completed + ` de 6 completados`;
+          el.className = completed === 6 ? `status-tag status-tag--positive tabular` : `status-tag tabular`;
+        }
+      }
+
+      function renderAuditLog() {
+        var emptyEl = document.getElementById('log-empty-state');
+        var wrapEl = document.getElementById('log-table-wrap');
+        var tbody = document.getElementById('log-table-body');
+        var countTag = document.getElementById('log-count-tag');
+        var items = appState.auditLog || [];
+
+        if (countTag) countTag.textContent = items.length + (items.length === 1 ? ` registro` : ` registros`);
+
+        if (!items.length) {
+          if (emptyEl) emptyEl.hidden = false;
+          if (wrapEl) wrapEl.hidden = true;
+          if (tbody) tbody.innerHTML = ``;
+          return;
+        }
+
+        if (emptyEl) emptyEl.hidden = true;
+        if (wrapEl) wrapEl.hidden = false;
+        if (!tbody) return;
+
+        tbody.innerHTML = ``;
+        for (var i = 0; i < items.length; i++) {
+          var item = items[i];
+          var tr = document.createElement('tr');
+
+          var tdTitle = document.createElement('td');
+          var titleStrong = document.createElement('strong');
+          titleStrong.textContent = item.title;
+          var dateHint = document.createElement('div');
+          dateHint.className = `hint`;
+          dateHint.textContent = item.timestamp;
+          tdTitle.appendChild(titleStrong);
+          tdTitle.appendChild(dateHint);
+
+          var tdScore = document.createElement('td');
+          tdScore.className = `num tabular`;
+          tdScore.textContent = item.score + `/100`;
+
+          var tdLevel = document.createElement('td');
+          var tag = document.createElement('span');
+          if (item.level === `verde`) {
+            tag.className = `status-tag status-tag--positive`;
+            tag.textContent = `VERDE`;
+          } else if (item.level === `amarillo`) {
+            tag.className = `status-tag status-tag--warning`;
+            tag.textContent = `AMARILLO`;
+          } else {
+            tag.className = `status-tag status-tag--error`;
+            tag.textContent = `ROJO`;
+          }
+          tdLevel.appendChild(tag);
+
+          var tdAct = document.createElement('td');
+          tdAct.className = `num`;
+          var delBtn = document.createElement('button');
+          delBtn.type = `button`;
+          delBtn.className = `button button--secondary`;
+          delBtn.textContent = `Quitar`;
+          delBtn.setAttribute('data-index', String(i));
+          delBtn.onclick = function () {
+            var idx = Number(this.getAttribute('data-index'));
+            removeLogEntry(idx);
+          };
+          tdAct.appendChild(delBtn);
+
+          tr.appendChild(tdTitle);
+          tr.appendChild(tdScore);
+          tr.appendChild(tdLevel);
+          tr.appendChild(tdAct);
+          tbody.appendChild(tr);
+        }
+      }
+
+      async function persistState() {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          try {
+            await window.notebookAppApi.setAppState(appState);
+          } catch (e) {
+            // Silent fallback if host is unavailable
+          }
+        }
+      }
+
+      // Hoisted global handlers for HTML attributes
+      window.syncAxisFromSlider = function (axisKey, val) {
+        var clamped = clamp(val, 0, 25);
+        appState.axes[axisKey] = clamped;
+        appState.activePreset = ``;
+        var numEl = document.getElementById('num-' + axisKey);
+        if (numEl) numEl.value = String(clamped);
+        updateDiagnosticUI();
+        persistState();
+      };
+
+      window.syncAxisFromNumber = function (axisKey, val) {
+        var clamped = clamp(val, 0, 25);
+        appState.axes[axisKey] = clamped;
+        appState.activePreset = ``;
+        var sliderEl = document.getElementById('slider-' + axisKey);
+        if (sliderEl) sliderEl.value = String(clamped);
+        updateDiagnosticUI();
+        persistState();
+      };
+
+      window.handleTitleInput = function (val) {
+        appState.caseTitle = String(val || ``).slice(0, 160);
+        persistState();
+      };
+
+      window.toggleDiagnosticFlag = function (flagKey, isChecked) {
+        appState.flags[flagKey] = Boolean(isChecked);
+        appState.activePreset = ``;
+        updateDiagnosticUI();
+        persistState();
+      };
+
+      window.loadPreset = function (presetKey) {
+        var p = PRESETS[presetKey];
+        if (!p) return;
+        appState.activePreset = presetKey;
+        appState.caseTitle = p.title;
+        appState.axes = {
+          sources: p.axes.sources,
+          intent: p.axes.intent,
+          bias: p.axes.bias,
+          ai: p.axes.ai
+        };
+        appState.flags = {
+          urgency: p.flags.urgency,
+          paid: p.flags.paid,
+          nodate: p.flags.nodate,
+          corroborated: p.flags.corroborated
+        };
+        syncInputsFromState();
+        persistState();
+      };
+
+      window.saveCurrentToLog = function () {
+        var cleanTitle = (appState.caseTitle || ``).trim();
+        if (!cleanTitle) {
+          cleanTitle = `Evaluación ciudadana (` + new Date().toLocaleTimeString('es-419', { hour: '2-digit', minute: '2-digit' }) + `)`;
+        }
+        var entry = {
+          title: cleanTitle,
+          score: lastComputedScore,
+          level: lastComputedLevel,
+          timestamp: new Date().toLocaleString('es-419', { dateStyle: 'short', timeStyle: 'short' }),
+          axes: {
+            sources: appState.axes.sources,
+            intent: appState.axes.intent,
+            bias: appState.axes.bias,
+            ai: appState.axes.ai
+          }
+        };
+        appState.auditLog.unshift(entry);
+        if (appState.auditLog.length > 30) {
+          appState.auditLog = appState.auditLog.slice(0, 30);
+        }
+        renderAuditLog();
+        persistState();
+
+        var fb = document.getElementById('save-feedback');
+        if (fb) fb.textContent = `Diagnóstico guardado localmente para consulta offline.`;
+      };
+
+      function removeLogEntry(idx) {
+        if (idx < 0 || idx >= appState.auditLog.length) return;
+        appState.auditLog.splice(idx, 1);
+        renderAuditLog();
+        persistState();
+      }
+
+      window.toggleChecklistItem = function (chkKey, isChecked) {
+        appState.checklist[chkKey] = Boolean(isChecked);
+        updateChecklistProgress();
+        persistState();
+      };
+
+      window.clearLogWithConfirm = function (btn) {
+        var fb = document.getElementById('log-feedback');
+        if (!appState.auditLog.length) {
+          if (fb) fb.textContent = `La bitácora ya está vacía.`;
+          return;
+        }
+        if (btn.getAttribute('data-armed') !== 'true') {
+          btn.setAttribute('data-armed', 'true');
+          btn.className = `button button--danger-armed`;
+          btn.textContent = `Confirmar borrado`;
+          if (fb) fb.textContent = `Pulsa nuevamente para confirmar la limpieza de la bitácora.`;
+          return;
+        }
+        btn.setAttribute('data-armed', 'false');
+        btn.className = `button button--secondary`;
+        btn.textContent = `Limpiar bitácora`;
+        appState.auditLog = [];
+        renderAuditLog();
+        persistState();
+        if (fb) fb.textContent = `Bitácora local vaciada correctamente.`;
+      };
+
+      window.exportLogCsv = function () {
+        var fb = document.getElementById('log-feedback');
+        if (!appState.auditLog.length) {
+          if (fb) fb.textContent = `Guarda al menos un diagnóstico antes de exportar CSV.`;
+          return;
+        }
+        var lines = [`Fecha,Contenido,Riesgo,Semaforo,Fuentes,Intencionalidad,Sesgos,Senales_IA`];
+        for (var i = 0; i < appState.auditLog.length; i++) {
+          var r = appState.auditLog[i];
+          var safeTitle = `"` + String(r.title).replace(/"/g, `""`) + `"`;
+          var safeTime = `"` + String(r.timestamp).replace(/"/g, `""`) + `"`;
+          var ax = r.axes || { sources: 0, intent: 0, bias: 0, ai: 0 };
+          lines.push([safeTime, safeTitle, r.score, r.level.toUpperCase(), ax.sources, ax.intent, ax.bias, ax.ai].join(`,`));
+        }
+        var csvContent = lines.join(`\n`);
+        if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+          window.notebookAppApi.triggerFileDownload({
+            content: csvContent,
+            contentType: 'text/csv',
+            encoding: 'UTF-8',
+            filename: 'bitacora_alfabetizacion_mediatica.csv'
+          });
+          if (fb) fb.textContent = `Bitácora CSV exportada (sin datos personales ni rastreo).`;
+        }
+      };
+
+      window.exportSummaryTxt = function () {
+        var fb = document.getElementById('log-feedback');
+        var titleText = (appState.caseTitle || ``).trim() || `Contenido evaluado sin título`;
+        var levelText = lastComputedLevel.toUpperCase();
+        var summary = [
+          `FICHA DE VERIFICACIÓN COMUNITARIA (BAJO ANCHO DE BANDA)`,
+          `=======================================================`,
+          `Contenido: ` + titleText,
+          `Semáforo de Credibilidad: ` + levelText + ` (Riesgo: ` + lastComputedScore + `/100 · Fiabilidad: ` + (100 - lastComputedScore) + `%)`,
+          `Desglose -> Fuentes: ` + appState.axes.sources + `/25 | Intención: ` + appState.axes.intent + `/25 | Sesgos: ` + appState.axes.bias + `/25 | Señales IA: ` + appState.axes.ai + `/25`,
+          ``,
+          `Recomendación: Antes de reenviar, contrasta fecha, autoría y al menos dos fuentes independientes.`,
+          `Generado localmente sin cookies ni rastreadores.`
+        ].join(`\n`);
+
+        if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+          window.notebookAppApi.triggerFileDownload({
+            content: summary,
+            contentType: 'text/plain',
+            encoding: 'UTF-8',
+            filename: 'ficha_verificacion_comunitaria.txt'
+          });
+          if (fb) fb.textContent = `Ficha en texto plano descargada para compartir en redes de baja señal.`;
+        }
+      };
+
+      // Live Telematic Audit & Canvas Network Simulator
+      var currentDocBytes = 42000;
+
+      window.recalcTelematicAudit = function () {
+        var htmlStr = document.documentElement ? document.documentElement.outerHTML : ``;
+        currentDocBytes = new Blob([htmlStr]).size;
+        var kbStr = (currentDocBytes / 1024).toFixed(1) + ` KB`;
+
+        var weightEl = document.getElementById('metric-weight-kb');
+        if (weightEl) weightEl.textContent = kbStr;
+
+        var renderMs = Math.max(1.2, performance.now() - initialRenderStart);
+        var renderEl = document.getElementById('metric-render-ms');
+        if (renderEl) renderEl.textContent = renderMs.toFixed(1) + ` ms`;
+
+        var headerTag = document.getElementById('header-telemetry-tag');
+        if (headerTag) headerTag.textContent = `PESO: ` + kbStr + ` · 0 RASTREADORES · OFFLINE LISTO`;
+
+        // Verify zero third-party tracking entries via PerformanceResourceTiming
+        var trackerCount = 0;
+        if (typeof performance.getEntriesByType === 'function') {
+          var entries = performance.getEntriesByType('resource');
+          for (var i = 0; i < entries.length; i++) {
+            var name = entries[i].name || ``;
+            if (name.indexOf('fonts.googleapis.com') === -1 && name.indexOf('fonts.gstatic.com') === -1) {
+              if (name.indexOf('http') === 0) trackerCount++;
+            }
+          }
+        }
+        var trackersEl = document.getElementById('metric-trackers');
+        if (trackersEl) trackersEl.textContent = String(trackerCount);
+
+        updateNetworkCanvas();
+      };
+
+      window.updateNetworkCanvas = function () {
+        var canvas = document.getElementById('latency-canvas');
+        var selectEl = document.getElementById('network-profile');
+        var summaryEl = document.getElementById('canvas-summary-text');
+        if (!canvas || !selectEl) return;
+
+        var profile = selectEl.value;
+        var profiles = {
+          '2g': { label: `2G Rural (50 kbps)`, kbps: 50, rttMs: 400, requestsHeavy: 85 },
+          '3g': { label: `3G Móvil saturada (400 kbps)`, kbps: 400, rttMs: 150, requestsHeavy: 85 },
+          'broadband': { label: `Banda ancha promedio HPBN (3.1 Mbps)`, kbps: 3100, rttMs: 40, requestsHeavy: 85 }
+        };
+        var net = profiles[profile] || profiles['3g'];
+
+        var kitKB = currentDocBytes / 1024;
+        var heavyKB = 2400; // Average multimedia news portal ~2.4 MB
+
+        // Estimated transfer + handshake latency in ms (1 connection vs 6 parallel TCP/HTTP roundtrips)
+        var kitTransferMs = (kitKB * 8 / net.kbps) * 1000 + net.rttMs;
+        var heavyTransferMs = (heavyKB * 8 / net.kbps) * 1000 + net.rttMs * 14;
+
+        // Draw crisp Canvas bar chart
+        var rect = canvas.getBoundingClientRect();
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var width = Math.max(300, Math.floor(rect.width));
+        var height = 220;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+
+        var ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        ctx.scale(dpr, dpr);
+
+        var cBg = getTokenColor('--background', '#ffffff');
+        var cInk = getTokenColor('--on-surface', '#0b0c0c');
+        var cMuted = getTokenColor('--on-surface-variant', '#505a5f');
+        var cRule = getTokenColor('--outline-variant', '#b1b4b6');
+        var cBlue = getTokenColor('--data-1', '#1a569e');
+        var cOrange = getTokenColor('--data-2', '#c75a0a');
+        var cErr = getTokenColor('--error', '#d4351c');
+
+        ctx.fillStyle = cBg;
+        ctx.fillRect(0, 0, width, height);
+
+        var leftPad = width < 460 ? 12 : 16;
+        var rightPad = 24;
+        var barAreaWidth = width - leftPad - rightPad;
+
+        // Determine max scale (at least 12,000 ms so 10,000 ms abandonment threshold is visible)
+        var maxMs = Math.max(12000, heavyTransferMs * 1.15);
+
+        function xForMs(ms) {
+          return leftPad + Math.min(1, ms / maxMs) * barAreaWidth;
+        }
+
+        // Title
+        ctx.fillStyle = cInk;
+        ctx.font = `700 13px 'Public Sans', sans-serif`;
+        ctx.fillText(`Tiempo estimado hasta primera lectura (` + net.label + `)`, leftPad, 22);
+
+        // Threshold lines (1000 ms context switch, 10000 ms abandonment)
+        var thresholds = [
+          { ms: 1000, label: `1 s (contexto)`, color: cMuted },
+          { ms: 10000, label: `10 s (abandono)`, color: cErr }
+        ];
+        for (var t = 0; t < thresholds.length; t++) {
+          var tx = xForMs(thresholds[t].ms);
+          ctx.strokeStyle = thresholds[t].color;
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([4, 3]);
+          ctx.beginPath();
+          ctx.moveTo(tx, 38);
+          ctx.lineTo(tx, 178);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.fillStyle = thresholds[t].color;
+          ctx.font = `700 11px 'Public Sans', sans-serif`;
+          ctx.fillText(thresholds[t].label, Math.min(tx + 4, width - 92), 196);
+        }
+
+        // Baseline
+        ctx.strokeStyle = cRule;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(leftPad, 178);
+        ctx.lineTo(width - rightPad, 178);
+        ctx.stroke();
+
+        // Bar 1: This Low-Bandwidth Kit
+        var kitW = Math.max(6, xForMs(kitTransferMs) - leftPad);
+        ctx.fillStyle = cInk;
+        ctx.font = `700 12px 'Public Sans', sans-serif`;
+        ctx.fillText(`Este Kit Low-Bandwidth (` + kitKB.toFixed(1) + ` KB · 1 archivo)`, leftPad, 56);
+        ctx.fillStyle = cBlue;
+        ctx.fillRect(leftPad, 64, kitW, 28);
+        ctx.fillStyle = cInk;
+        ctx.font = `800 12px 'Public Sans', sans-serif`;
+        ctx.fillText((kitTransferMs / 1000).toFixed(2) + ` s`, Math.min(leftPad + kitW + 8, width - 55), 82);
+
+        // Bar 2: Typical News Portal
+        var heavyW = Math.max(6, xForMs(heavyTransferMs) - leftPad);
+        ctx.fillStyle = cInk;
+        ctx.font = `700 12px 'Public Sans', sans-serif`;
+        ctx.fillText(`Portal multimedia promedio (2,400 KB · 85 peticiones)`, leftPad, 122);
+        ctx.fillStyle = cOrange;
+        ctx.fillRect(leftPad, 130, heavyW, 28);
+        ctx.fillStyle = cInk;
+        ctx.font = `800 12px 'Public Sans', sans-serif`;
+        var heavyLabel = (heavyTransferMs / 1000).toFixed(1) + ` s`;
+        if (leftPad + heavyW + 55 < width) {
+          ctx.fillText(heavyLabel, leftPad + heavyW + 8, 148);
+        } else {
+          ctx.fillStyle = cBg;
+          ctx.fillText(heavyLabel, leftPad + heavyW - 46, 148);
+        }
+
+        if (summaryEl) {
+          var ratio = (heavyTransferMs / Math.max(1, kitTransferMs)).toFixed(1);
+          summaryEl.textContent = `En ` + net.label + `, este kit transfiere ` + kitKB.toFixed(1) + ` KB en ` + (kitTransferMs / 1000).toFixed(2) + ` s, resultando ` + ratio + ` veces más rápido que un portal multimedia promedio (` + (heavyTransferMs / 1000).toFixed(1) + ` s).`;
+        }
+      };
+
+      async function initApp() {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          try {
+            var saved = await window.notebookAppApi.getAppState();
+            if (saved && typeof saved === 'object') {
+              if (typeof saved.caseTitle === 'string') appState.caseTitle = saved.caseTitle;
+              if (saved.axes && typeof saved.axes === 'object') {
+                appState.axes.sources = clamp(saved.axes.sources, 0, 25);
+                appState.axes.intent = clamp(saved.axes.intent, 0, 25);
+                appState.axes.bias = clamp(saved.axes.bias, 0, 25);
+                appState.axes.ai = clamp(saved.axes.ai, 0, 25);
+              }
+              if (saved.flags && typeof saved.flags === 'object') {
+                appState.flags.urgency = Boolean(saved.flags.urgency);
+                appState.flags.paid = Boolean(saved.flags.paid);
+                appState.flags.nodate = Boolean(saved.flags.nodate);
+                appState.flags.corroborated = Boolean(saved.flags.corroborated);
+              }
+              if (typeof saved.activePreset === 'string') appState.activePreset = saved.activePreset;
+              if (saved.checklist && typeof saved.checklist === 'object') {
+                for (var i = 1; i <= 6; i++) {
+                  appState.checklist['chk' + i] = Boolean(saved.checklist['chk' + i]);
+                }
+              }
+              if (Array.isArray(saved.auditLog)) {
+                appState.auditLog = saved.auditLog;
+              }
+            }
+          } catch (e) {
+            // Proceed cleanly with defaults
+          }
+        }
+
+        syncInputsFromState();
+        recalcTelematicAudit();
+
+        window.addEventListener('resize', updateNetworkCanvas);
+
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+          window.notebookAppApi.notifyAppReady();
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
